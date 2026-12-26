@@ -15,6 +15,18 @@ from urllib.parse import quote
 from tmdb_smoke_fixture import HOST, PROVIDER_IDS, TITLE, TmdbSmokeFixture
 
 
+def _strict_tls_context(cadata: str | None = None) -> ssl.SSLContext:
+    context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+    context.minimum_version = ssl.TLSVersion.TLSv1_2
+    context.verify_mode = ssl.CERT_REQUIRED
+    context.check_hostname = True
+    if cadata is not None:
+        context.load_verify_locations(cadata=cadata)
+    else:
+        context.load_default_certs()
+    return context
+
+
 class TmdbSmokeFixtureTest(unittest.TestCase):
     def setUp(self) -> None:
         self._temporary = tempfile.TemporaryDirectory(prefix="fasti-tmdb-fixture-test-")
@@ -23,7 +35,7 @@ class TmdbSmokeFixtureTest(unittest.TestCase):
         )
         environment = self.fixture.child_environment()
         self.authorization = f"Bearer {environment['TMDB_API_READ_ACCESS_TOKEN']}"
-        self.context = ssl.create_default_context(cadata=self.fixture.ca_pem)
+        self.context = _strict_tls_context(cadata=self.fixture.ca_pem)
 
     def tearDown(self) -> None:
         if self.fixture is not None:
@@ -142,7 +154,7 @@ class TmdbSmokeFixtureTest(unittest.TestCase):
         with self.assertRaises(ssl.SSLError):
             self.request(
                 "/3/configuration",
-                context=ssl.create_default_context(),
+                context=_strict_tls_context(),
             )
         with self.assertRaises(ssl.SSLError):
             self.request(
