@@ -15,5 +15,5 @@ libsodium-sys-stable = { version = "=1.25.0", default-features = false }
 [dev-dependencies]
 fasti-application = { version = "=0.1.0", path = "../../crates/fasti-application" }
 fasti-contracts = { version = "=0.1.0", path = "../../crates/fasti-contracts" }
-serde_json = "=1.0.151"
+serde_json = "=1.0.157"
 zeroize = { version = "=1.9.0", features = ["alloc"] }

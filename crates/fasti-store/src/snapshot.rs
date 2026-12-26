@@ -206,7 +206,7 @@ where
             }
         };
 
-        verify_snapshot(&target, started, limits.max_total_time)?;
+        verify_snapshot(&mut target, started, limits.max_total_time)?;
         drop(target);
         Ok(SnapshotMetadata {
             page_count,
@@ -274,7 +274,7 @@ fn checked_progress(
 }
 
 fn verify_snapshot(
-    connection: &Connection,
+    connection: &mut Connection,
     started: Instant,
     max_total_time: Duration,
 ) -> Result<(), SnapshotError> {
@@ -492,12 +492,12 @@ mod tests {
 
     #[test]
     fn snapshot_verification_honors_an_expired_deadline() {
-        let connection = Connection::open_in_memory().expect("in-memory database");
+        let mut connection = Connection::open_in_memory().expect("in-memory database");
         connection
             .pragma_update(None, "user_version", SCHEMA_VERSION)
             .expect("schema version");
 
-        let error = verify_snapshot(&connection, Instant::now(), Duration::ZERO)
+        let error = verify_snapshot(&mut connection, Instant::now(), Duration::ZERO)
             .expect_err("expired verification deadline");
 
         assert!(matches!(error, SnapshotError::OverallTimeout));

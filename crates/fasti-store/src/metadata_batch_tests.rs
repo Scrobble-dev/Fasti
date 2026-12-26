@@ -525,7 +525,7 @@ fn metadata_batch_select_count_does_not_scale_per_record() {
     let node = TestNode::new();
     let records = records(&node, 100);
     mixed_claims(&node, records[99], &fields()[0], 3);
-    let connection = node.kernel.inner.connection.lock().unwrap();
+    let mut connection = node.kernel.inner.connection.lock().unwrap();
     let selects = Arc::new(AtomicUsize::new(0));
     let counter = Arc::clone(&selects);
     connection

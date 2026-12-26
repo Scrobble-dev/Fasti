@@ -40,17 +40,24 @@ struct IdentifierTraceGuard<'a> {
 
 impl Drop for IdentifierTraceGuard<'_> {
     fn drop(&mut self) {
-        lock_unpoisoned(self.connection).trace_v2(TraceEventCodes::empty(), None);
+        let _ = lock_unpoisoned(self.connection)
+            .trace_v2(TraceEventCodes::empty(), None::<fn(TraceEvent<'_>)>);
     }
 }
 
 fn count_identifier_selects<T>(node: &TestNode, operation: impl FnOnce() -> T) -> (T, usize) {
     let serial = lock_unpoisoned(&TRACE_SERIAL);
     IDENTIFIER_SELECT_EXECUTIONS.store(0, Ordering::Relaxed);
-    node.kernel.inner.connection.lock().unwrap().trace_v2(
-        TraceEventCodes::SQLITE_TRACE_PROFILE,
-        Some(trace_identifier_select),
-    );
+    node.kernel
+        .inner
+        .connection
+        .lock()
+        .unwrap()
+        .trace_v2(
+            TraceEventCodes::SQLITE_TRACE_PROFILE,
+            Some(trace_identifier_select),
+        )
+        .expect("register trace callback");
     let guard = IdentifierTraceGuard {
         connection: &node.kernel.inner.connection,
         _serial: serial,
