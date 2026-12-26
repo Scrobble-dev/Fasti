@@ -10,7 +10,7 @@ publish = false
 
 [dependencies]
 libsodium-rs = { version = "=0.2.4", default-features = false }
-libsodium-sys-stable = { version = "=1.24.0", default-features = false }
+libsodium-sys-stable = { version = "=1.25.0", default-features = false }
 
 [dev-dependencies]
 fasti-application = { version = "=0.1.0", path = "../../crates/fasti-application" }
