@@ -11,9 +11,9 @@ const RECORD: &[u8] = b"opaque-fixture-record-v1";
 #[test]
 fn linked_native_identity_is_the_pinned_nonminimal_build() {
     use libsodium_rs::version;
-    assert_eq!(version::version_string(), "1.0.22");
+    assert_eq!(version::version_string(), "1.0.23");
     assert_eq!(version::library_version_major(), 26);
-    assert_eq!(version::library_version_minor(), 4);
+    assert_eq!(version::library_version_minor(), 5);
     assert!(!version::library_minimal());
 }
 fn key() -> SecretKey {
