@@ -11,5 +11,5 @@ license = "AGPL-3.0-or-later"
 argon2 = { version = "=0.5.3", features = ["zeroize"] }
 zeroize = { version = "=1.9.0", features = ["alloc"] }
 alkali = { version = "=0.3.0", default-features = false, features = ["std"] }
-libsodium-sys-stable = { version = "=1.24.0", default-features = false }
+libsodium-sys-stable = { version = "=1.25.0", default-features = false }
 libc = "=0.2.189"

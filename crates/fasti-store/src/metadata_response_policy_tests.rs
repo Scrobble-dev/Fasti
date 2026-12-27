@@ -113,7 +113,7 @@ mod metadata_response_policy_tests {
     fn observe_mutations<T>(node: &TestNode, operation: impl FnOnce() -> T) -> (T, Vec<String>) {
         let observed = Arc::new(Mutex::new(Vec::new()));
         {
-            let connection = node.kernel.inner.connection.lock().unwrap();
+            let mut connection = node.kernel.inner.connection.lock().unwrap();
             connection.flush_prepared_statement_cache();
             let observed = Arc::clone(&observed);
             connection
@@ -2086,7 +2086,7 @@ mod metadata_response_policy_tests {
             let original = receipt_bytes();
             let mutations = Arc::new(Mutex::new(Vec::new()));
             {
-                let connection = kernel.inner.connection.lock().unwrap();
+                let mut connection = kernel.inner.connection.lock().unwrap();
                 connection.flush_prepared_statement_cache();
                 let observed = Arc::clone(&mutations);
                 connection.authorizer(Some(move |context: AuthContext<'_>| {

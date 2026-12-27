@@ -48,7 +48,7 @@ tower = { version = "0.5", features = ["util", "timeout"] }
 tower-http = { version = "0.7", features = ["fs"] }
 
 # SQLite & Persistence
-rusqlite = { version = "0.40", features = ["backup", "bundled", "chrono", "hooks", "uuid"] }
+rusqlite = { version = "0.41", features = ["backup", "bundled", "chrono", "hooks", "uuid"] }
 
 # CLI & Utilities
 clap = { version = "4.5", features = ["derive", "env"] }

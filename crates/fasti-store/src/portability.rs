@@ -628,11 +628,7 @@ mod tests {
     fn encode_single_value(value_sql: &str, max_bytes: u64) -> ApplicationResult<Vec<u8>> {
         let connection = Connection::open_in_memory().expect("in-memory SQLite");
         let mut statement = connection.prepare(value_sql).expect("value query");
-        let column_names: Vec<String> = statement
-            .column_names()
-            .iter()
-            .map(|name| (*name).to_owned())
-            .collect();
+        let column_names: Vec<String> = statement.column_names().map(str::to_owned).collect();
         let mut output_columns: Vec<usize> = (0..column_names.len()).collect();
         output_columns
             .sort_unstable_by(|left, right| column_names[*left].cmp(&column_names[*right]));
@@ -2517,11 +2513,7 @@ fn read_section_page(
     let capability = CapabilityKey::ExportWorkspace;
     let mut statement = map_sql(connection.prepare(section.sql), capability, correlation_id)?;
 
-    let column_names: Vec<String> = statement
-        .column_names()
-        .into_iter()
-        .map(str::to_owned)
-        .collect();
+    let column_names: Vec<String> = statement.column_names().map(str::to_owned).collect();
     let mut output_columns: Vec<usize> = (0..column_names.len()).collect();
     output_columns.sort_unstable_by(|left, right| column_names[*left].cmp(&column_names[*right]));
 

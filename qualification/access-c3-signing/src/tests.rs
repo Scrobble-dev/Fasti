@@ -223,9 +223,9 @@ fn valid_signatures_do_not_make_noncanonical_manifests_valid() {
 
 #[test]
 fn actual_native_identity_and_api_sizes() {
-    assert_eq!(libsodium_rs::version::version_string(), "1.0.22");
+    assert_eq!(libsodium_rs::version::version_string(), "1.0.23");
     assert_eq!(libsodium_rs::version::library_version_major(), 26);
-    assert_eq!(libsodium_rs::version::library_version_minor(), 4);
+    assert_eq!(libsodium_rs::version::library_version_minor(), 5);
     assert_eq!(
         (
             crypto_sign::SEEDBYTES,

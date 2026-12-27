@@ -7,13 +7,13 @@ import test from "node:test";
 
 const pnpmStore = resolve("node_modules/.pnpm");
 const imageSizePackage = readdirSync(pnpmStore).find((entry) =>
-  entry.startsWith("image-size@2.0.2_patch_hash="),
+  /^image-size@2\.0\.[3-9]|^image-size@2\.[1-9]/.test(entry),
 );
-assert.ok(imageSizePackage, "patched image-size package is installed");
+assert.ok(imageSizePackage, "patched image-size >= 2.0.3 package is installed");
 const imageSizePath = join(
   pnpmStore,
   imageSizePackage,
-  "node_modules/image-size/dist/index.cjs",
+  "node_modules/image-size",
 );
 
 function check(name, payload) {
@@ -51,7 +51,7 @@ test("installed contract and Nx parsers reject bounded denial-of-service inputs"
       `
     const assert = require("node:assert/strict");
     const { parse, TomlError } = require(${JSON.stringify(nx.resolve("smol-toml"))});
-    assert.deepEqual(parse("value = 1"), { value: 1 });
+    assert.deepEqual({ ...parse("value = 1") }, { value: 1 });
     for (const input of ["a=[1 #", "a={b=1 #"]) {
       assert.throws(() => parse(input), TomlError);
     }
@@ -102,7 +102,7 @@ test("Ajv uses the fixed URI resolver without authority-changing normalization",
   );
   const ajvDependency = createRequire(workspace.resolve("ajv"));
   const uri = ajvDependency("fast-uri");
-  assert.equal(ajvDependency("fast-uri/package.json").version, "3.1.7");
+  assert.equal(ajvDependency("fast-uri/package.json").version, "3.1.9");
 
   const base = "https://safe.example/dir/file";
   for (const input of [
@@ -200,7 +200,7 @@ test("Docs Express and body-parser both resolve qs with bounded comma arrays", (
   ]) {
     assert.equal(
       consumer("qs/package.json").version,
-      "6.16.0",
+      "6.16.1",
       `${name} resolved version`,
     );
     const qs = consumer("qs");
