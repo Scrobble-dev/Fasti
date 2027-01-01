@@ -1,6 +1,6 @@
 # Multi-architecture Docker Official Image index digests resolved on 2026-08-22.
 # The tags remain readable; the digests make the build inputs immutable.
-FROM rust:1.99-alpine@sha256:44819b27be4c97b0e4d7203bd2e02c4820f97700211b6a37fb4c246a2de59383 AS rust-builder
+FROM rust:1.101-alpine@sha256:8d4d01b8a90fa378730b35ca7a07c6dae02c95a3b4ca5e4905807206f26ae997 AS rust-builder
 # The default target relies on unused-stage pruning. This executable feature
 # gate rejects Docker's deprecated legacy builder. Docker BuildKit and current
 # Podman/Buildah support RUN mounts and skip unrelated stages.
@@ -17,7 +17,7 @@ COPY third_party/trailbase/release.json ./third_party/trailbase/release.json
 
 RUN cargo build --locked --release --bin fastid --bin fasti
 
-FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS runtime
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS runtime
 ARG FASTI_SOURCE_COMMIT=""
 ARG FASTI_SOURCE_TREE=""
 ARG FASTI_CONTRACT_REF=""
@@ -49,7 +49,7 @@ CMD ["/usr/local/bin/fastid"]
 # ---------------------------------------------------------------------------
 # Docker Official Image index digest resolved on 2026-08-29. Dependabot tracks
 # the Docker ecosystem and can update the readable tag and digest together.
-FROM node:22-alpine@sha256:c610fcdfb1d5b4740dd70c284ed3cb16bb857e0f7166196e36a5501df7a3aa32 AS web-builder
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS web-builder
 RUN corepack enable
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json ./
